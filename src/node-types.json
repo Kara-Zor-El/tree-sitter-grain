@@ -1168,6 +1168,10 @@
           "named": true
         },
         {
+          "type": "provide_declaration",
+          "named": true
+        },
+        {
           "type": "record_type_declaration",
           "named": true
         },
@@ -2452,7 +2456,19 @@
           "named": true
         },
         {
+          "type": "enum_declaration",
+          "named": true
+        },
+        {
           "type": "provide_shape",
+          "named": true
+        },
+        {
+          "type": "record_type_declaration",
+          "named": true
+        },
+        {
+          "type": "type_alias",
           "named": true
         },
         {
