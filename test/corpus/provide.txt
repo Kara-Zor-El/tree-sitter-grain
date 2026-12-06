@@ -1,0 +1,53 @@
+================================================================================
+Provide enum
+================================================================================
+
+provide enum Example {
+  T1,
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (provide_declaration
+    (enum_declaration
+      name: (upper_identifier)
+      (enum_body
+        (enum_variant
+          name: (upper_identifier))))))
+
+================================================================================
+Provide let
+================================================================================
+
+provide let x = (a, b, c) => return (a, b, c)
+
+--------------------------------------------------------------------------------
+
+(program
+  (provide_declaration
+    (value_bindings
+      (value_binding
+        pattern: (variable_pattern
+          (identifier))
+        value: (lambda_expression
+          (lambda_argument
+            (variable_pattern
+              (identifier)))
+          (lambda_argument
+            (variable_pattern
+              (identifier)))
+          (lambda_argument
+            (variable_pattern
+              (identifier)))
+          body: (return_expression
+            (tuple_expression
+              (identifier_expression
+                (qualified_identifier
+                  (identifier)))
+              (identifier_expression
+                (qualified_identifier
+                  (identifier)))
+              (identifier_expression
+                (qualified_identifier
+                  (identifier))))))))))
