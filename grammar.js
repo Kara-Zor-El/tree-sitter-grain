@@ -82,6 +82,8 @@ export default grammar({
     [$.punned_record_field, $._record_pattern_field],
     [$.lambda_argument, $.tuple_pattern],
     [$.lambda_argument, $.parenthesized_pattern],
+    [$.constructor_pattern, $.constructor_expression],
+    [$.constructor_expression],
     [$.labeled_application_argument, $.qualified_identifier],
     [$._arrow_type_argument, $.tuple_type],
     [$._arrow_type_argument, $.parenthesized_type],
@@ -141,6 +143,7 @@ export default grammar({
         seq(optional($.attributes), "provide", $._exception_body),
         seq(optional($.attributes), "provide", $.provide_shape),
         seq(optional($.attributes), "provide", $._module_body),
+        seq(optional($.attributes), $._provided_data),
       ),
 
     provide_shape: ($) =>
@@ -187,14 +190,42 @@ export default grammar({
     // --- Data declarations ---
 
     data_declaration_statement: ($) =>
-      seq(optional($.attributes), sep1("and", $._data_declaration)),
+      seq(
+        optional($.attributes),
+        choice(
+          seq(
+            $._data_declaration,
+            repeat(seq("and", $._data_declaration_item)),
+          ),
+          seq(
+            alias($._provided_data, $.provide_declaration),
+            repeat1(seq("and", $._data_declaration_item)),
+          ),
+        ),
+      ),
+
+    _data_declaration_item: ($) =>
+      choice(
+        alias($._provided_data, $.provide_declaration),
+        $._data_declaration,
+      ),
+
+    _provided_data: ($) => seq("provide", $._exportable_data_declaration),
 
     _data_declaration: ($) =>
       choice($.type_alias, $.enum_declaration, $.record_type_declaration),
 
-    type_alias: ($) =>
+    _exportable_data_declaration: ($) =>
+      choice(
+        alias($._type_alias, $.type_alias),
+        alias($._enum_declaration, $.enum_declaration),
+        alias($._record_type_declaration, $.record_type_declaration),
+      ),
+
+    type_alias: ($) => seq(optional("abstract"), $._type_alias),
+
+    _type_alias: ($) =>
       seq(
-        optional(choice("provide", "abstract")),
         "type",
         optional("rec"),
         field("name", $.upper_identifier),
@@ -203,9 +234,10 @@ export default grammar({
         $._type,
       ),
 
-    enum_declaration: ($) =>
+    enum_declaration: ($) => seq(optional("abstract"), $._enum_declaration),
+
+    _enum_declaration: ($) =>
       seq(
-        optional(choice("provide", "abstract")),
         "enum",
         optional("rec"),
         field("name", $.upper_identifier),
@@ -214,8 +246,10 @@ export default grammar({
       ),
 
     record_type_declaration: ($) =>
+      seq(optional("abstract"), $._record_type_declaration),
+
+    _record_type_declaration: ($) =>
       seq(
-        optional(choice("provide", "abstract")),
         "record",
         optional("rec"),
         field("name", $.upper_identifier),
@@ -461,27 +495,27 @@ export default grammar({
       ),
 
     constructor_expression: ($) =>
-      prec.dynamic(
-        1,
-        prec.left(
-          PREC.CALL,
-          choice(
-            seq(
-              field("constructor", $.qualified_type_identifier),
-              "(",
-              optional(seq(commaSep1($._expression), optional(","))),
-              ")",
-            ),
-            seq(
-              field("constructor", $.qualified_type_identifier),
-              "{",
-              commaSep1($._record_field),
-              optional(","),
-              "}",
-            ),
+      choice(
+        prec.dynamic(
+          1,
+          seq(
             field("constructor", $.qualified_type_identifier),
+            "(",
+            optional(seq(commaSep1($._expression), optional(","))),
+            ")",
           ),
         ),
+        prec.dynamic(
+          1,
+          seq(
+            field("constructor", $.qualified_type_identifier),
+            "{",
+            commaSep1($._record_field),
+            optional(","),
+            "}",
+          ),
+        ),
+        field("constructor", $.qualified_type_identifier),
       ),
 
     _simple_expression: ($) =>
@@ -826,24 +860,21 @@ export default grammar({
       ),
 
     constructor_pattern: ($) =>
-      prec(
-        1,
-        choice(
-          seq(
-            $.qualified_type_identifier,
-            "(",
-            optional(seq(commaSep1($._pattern), optional(","))),
-            ")",
-          ),
-          seq(
-            $.qualified_type_identifier,
-            "{",
-            commaSep1($._record_pattern_field),
-            optional(","),
-            "}",
-          ),
+      choice(
+        seq(
           $.qualified_type_identifier,
+          "(",
+          optional(seq(commaSep1($._pattern), optional(","))),
+          ")",
         ),
+        seq(
+          $.qualified_type_identifier,
+          "{",
+          commaSep1($._record_pattern_field),
+          optional(","),
+          "}",
+        ),
+        $.qualified_type_identifier,
       ),
 
     list_pattern: ($) =>
