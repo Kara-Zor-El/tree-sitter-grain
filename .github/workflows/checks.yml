@@ -43,7 +43,6 @@ jobs:
         run: nix develop -c npm ci
       - name: Check formatting is up to date with git
         run: nix develop -c npm run check-format
-  # Snapshot the parse trees for call targets, provide, and constructor patterns
   check-corpus:
     runs-on: ubuntu-latest
     timeout-minutes: 15
