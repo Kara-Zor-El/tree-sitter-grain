@@ -1,0 +1,57 @@
+================================================================================
+Call targets are the function of an application
+================================================================================
+
+example(1, 2, 3)
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (application_expression
+      function: (identifier_expression
+        (qualified_identifier
+          (identifier)))
+      arguments: (argument_list
+        (application_argument
+          (positional_application_argument
+            value: (number_literal)))
+        (application_argument
+          (positional_application_argument
+            value: (number_literal)))
+        (application_argument
+          (positional_application_argument
+            value: (number_literal)))))))
+
+================================================================================
+Constructor pattern in a lambda
+================================================================================
+
+let getRawFileDescriptor = (FileDescriptor(fd)) => DS.untagSimpleNumber(fd)
+
+--------------------------------------------------------------------------------
+
+(program
+  (let_declaration
+    (value_bindings
+      (value_binding
+        pattern: (variable_pattern
+          (identifier))
+        value: (lambda_expression
+          (lambda_argument
+            (constructor_pattern
+              (qualified_type_identifier
+                (upper_identifier))
+              (variable_pattern
+                (identifier))))
+          body: (application_expression
+            function: (identifier_expression
+              (qualified_identifier
+                (upper_identifier)
+                (identifier)))
+            arguments: (argument_list
+              (application_argument
+                (positional_application_argument
+                  value: (identifier_expression
+                    (qualified_identifier
+                      (identifier))))))))))))

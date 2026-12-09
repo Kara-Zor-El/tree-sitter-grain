@@ -299,3 +299,8 @@
     "%"
   ] @operator)
  (#set! priority 110))
+
+(application_expression
+  function: (identifier_expression
+    (qualified_identifier
+      (identifier) @function)))
