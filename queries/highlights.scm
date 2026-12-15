@@ -167,6 +167,8 @@
   "throw"
   "assert"
   "fail"
+  "try"
+  "catch"
 ] @keyword.exception
 
 [

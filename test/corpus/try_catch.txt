@@ -1,0 +1,324 @@
+================================================================================
+Try catch
+================================================================================
+
+module Test
+
+from "@std/exception" include Exception
+
+exception NotFound(String)
+exception Invalid { code: String, message: String }
+exception Failure(String)
+exception A
+exception B
+
+let a = try {
+  throw NotFound("a")
+} catch {
+  NotFound(name) => name,
+  _ => "other",
+}
+
+let b = try {
+  throw NotFound("b")
+} catch {
+  NotFound(name) when name == "b" => name,
+  Invalid { code, message } => {
+    print(code)
+    message
+  },
+  A | B => "ab",
+  _ => "other",
+}
+
+let c = () => try {
+  fail "c"
+} catch {
+  Failure(message) => x => message,
+  e => throw e,
+}
+
+let d = try {
+  try {
+    fail "d"
+  } catch {
+    NotFound(_) => "inner",
+  }
+} catch {
+  _ => "outer",
+}
+
+print(try {
+  5 + 3
+} catch {
+  _ => 0,
+})
+
+let f = x => try {
+  let y = x
+  y
+} catch {
+  MatchFailure => 12,
+}
+
+try {
+  throw B
+} catch {
+  A | _ as e => Exception.toString(e),
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (module_header
+    name: (upper_identifier))
+  (include_declaration
+    path: (import_path_string
+      (string_content))
+    module: (qualified_type_identifier
+      (upper_identifier)))
+  (exception_declaration
+    name: (upper_identifier)
+    (constructor_type
+      (qualified_type_identifier
+        (upper_identifier))))
+  (exception_declaration
+    name: (upper_identifier)
+    (data_constructor_record
+      (record_field_declaration
+        name: (identifier)
+        type: (constructor_type
+          (qualified_type_identifier
+            (upper_identifier))))
+      (record_field_declaration
+        name: (identifier)
+        type: (constructor_type
+          (qualified_type_identifier
+            (upper_identifier))))))
+  (exception_declaration
+    name: (upper_identifier)
+    (constructor_type
+      (qualified_type_identifier
+        (upper_identifier))))
+  (exception_declaration
+    name: (upper_identifier))
+  (exception_declaration
+    name: (upper_identifier))
+  (let_declaration
+    (value_bindings
+      (value_binding
+        pattern: (variable_pattern
+          (identifier))
+        value: (try_expression
+          body: (block_expression
+            (throw_expression
+              (constructor_expression
+                constructor: (qualified_type_identifier
+                  (upper_identifier))
+                (string
+                  (string_content)))))
+          handler: (match_body
+            (match_branch
+              pattern: (constructor_pattern
+                (qualified_type_identifier
+                  (upper_identifier))
+                (variable_pattern
+                  (identifier)))
+              body: (identifier_expression
+                (qualified_identifier
+                  (identifier))))
+            (match_branch
+              pattern: (any_pattern)
+              body: (string
+                (string_content))))))))
+  (let_declaration
+    (value_bindings
+      (value_binding
+        pattern: (variable_pattern
+          (identifier))
+        value: (try_expression
+          body: (block_expression
+            (throw_expression
+              (constructor_expression
+                constructor: (qualified_type_identifier
+                  (upper_identifier))
+                (string
+                  (string_content)))))
+          handler: (match_body
+            (match_branch
+              pattern: (constructor_pattern
+                (qualified_type_identifier
+                  (upper_identifier))
+                (variable_pattern
+                  (identifier)))
+              (when_guard
+                (binary_expression
+                  left: (identifier_expression
+                    (qualified_identifier
+                      (identifier)))
+                  right: (string
+                    (string_content))))
+              body: (identifier_expression
+                (qualified_identifier
+                  (identifier))))
+            (match_branch
+              pattern: (constructor_pattern
+                (qualified_type_identifier
+                  (upper_identifier))
+                (qualified_identifier
+                  (identifier))
+                (qualified_identifier
+                  (identifier)))
+              body: (block_expression
+                (application_expression
+                  function: (identifier_expression
+                    (qualified_identifier
+                      (identifier)))
+                  arguments: (argument_list
+                    (application_argument
+                      (positional_application_argument
+                        value: (identifier_expression
+                          (qualified_identifier
+                            (identifier)))))))
+                (identifier_expression
+                  (qualified_identifier
+                    (identifier)))))
+            (match_branch
+              pattern: (or_pattern
+                (constructor_pattern
+                  (qualified_type_identifier
+                    (upper_identifier)))
+                (constructor_pattern
+                  (qualified_type_identifier
+                    (upper_identifier))))
+              body: (string
+                (string_content)))
+            (match_branch
+              pattern: (any_pattern)
+              body: (string
+                (string_content))))))))
+  (let_declaration
+    (value_bindings
+      (value_binding
+        pattern: (variable_pattern
+          (identifier))
+        value: (lambda_expression
+          body: (try_expression
+            body: (block_expression
+              (fail_expression
+                (string
+                  (string_content))))
+            handler: (match_body
+              (match_branch
+                pattern: (constructor_pattern
+                  (qualified_type_identifier
+                    (upper_identifier))
+                  (variable_pattern
+                    (identifier)))
+                body: (lambda_expression
+                  parameter: (identifier)
+                  body: (identifier_expression
+                    (qualified_identifier
+                      (identifier)))))
+              (match_branch
+                pattern: (variable_pattern
+                  (identifier))
+                body: (throw_expression
+                  (identifier_expression
+                    (qualified_identifier
+                      (identifier)))))))))))
+  (let_declaration
+    (value_bindings
+      (value_binding
+        pattern: (variable_pattern
+          (identifier))
+        value: (try_expression
+          body: (block_expression
+            (try_expression
+              body: (block_expression
+                (fail_expression
+                  (string
+                    (string_content))))
+              handler: (match_body
+                (match_branch
+                  pattern: (constructor_pattern
+                    (qualified_type_identifier
+                      (upper_identifier))
+                    (any_pattern))
+                  body: (string
+                    (string_content))))))
+          handler: (match_body
+            (match_branch
+              pattern: (any_pattern)
+              body: (string
+                (string_content))))))))
+  (expression_statement
+    (application_expression
+      function: (identifier_expression
+        (qualified_identifier
+          (identifier)))
+      arguments: (argument_list
+        (application_argument
+          (positional_application_argument
+            value: (try_expression
+              body: (block_expression
+                (binary_expression
+                  left: (number_literal)
+                  right: (number_literal)))
+              handler: (match_body
+                (match_branch
+                  pattern: (any_pattern)
+                  body: (number_literal)))))))))
+  (let_declaration
+    (value_bindings
+      (value_binding
+        pattern: (variable_pattern
+          (identifier))
+        value: (lambda_expression
+          parameter: (identifier)
+          body: (try_expression
+            body: (block_expression
+              (let_expression
+                (value_bindings
+                  (value_binding
+                    pattern: (variable_pattern
+                      (identifier))
+                    value: (identifier_expression
+                      (qualified_identifier
+                        (identifier))))))
+              (identifier_expression
+                (qualified_identifier
+                  (identifier))))
+            handler: (match_body
+              (match_branch
+                pattern: (constructor_pattern
+                  (qualified_type_identifier
+                    (upper_identifier)))
+                body: (number_literal))))))))
+  (expression_statement
+    (try_expression
+      body: (block_expression
+        (throw_expression
+          (constructor_expression
+            constructor: (qualified_type_identifier
+              (upper_identifier)))))
+      handler: (match_body
+        (match_branch
+          pattern: (alias_pattern
+            (or_pattern
+              (constructor_pattern
+                (qualified_type_identifier
+                  (upper_identifier)))
+              (any_pattern))
+            (identifier))
+          body: (application_expression
+            function: (identifier_expression
+              (qualified_identifier
+                (upper_identifier)
+                (identifier)))
+            arguments: (argument_list
+              (application_argument
+                (positional_application_argument
+                  value: (identifier_expression
+                    (qualified_identifier
+                      (identifier))))))))))))
