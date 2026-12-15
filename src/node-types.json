@@ -152,6 +152,10 @@
         "named": true
       },
       {
+        "type": "try_expression",
+        "named": true
+      },
+      {
         "type": "tuple_expression",
         "named": true
       },
@@ -2960,6 +2964,32 @@
     }
   },
   {
+    "type": "try_expression",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_expression",
+            "named": true
+          }
+        ]
+      },
+      "handler": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "match_body",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "tuple_expression",
     "named": true,
     "fields": {},
@@ -3212,6 +3242,10 @@
           },
           {
             "type": "string",
+            "named": true
+          },
+          {
+            "type": "try_expression",
             "named": true
           },
           {
@@ -3643,6 +3677,10 @@
     "named": true
   },
   {
+    "type": "catch",
+    "named": false
+  },
+  {
     "type": "char_content",
     "named": true
   },
@@ -3825,6 +3863,10 @@
   },
   {
     "type": "true",
+    "named": false
+  },
+  {
+    "type": "try",
     "named": false
   },
   {

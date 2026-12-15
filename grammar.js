@@ -381,9 +381,9 @@ export default grammar({
       seq(optional($.attributes), $._exception_body),
 
     _exception_body: ($) =>
-      prec.left(
-        choice(
-          seq("exception", field("name", $.upper_identifier)),
+      choice(
+        prec(
+          1,
           seq(
             "exception",
             field("name", $.upper_identifier),
@@ -391,12 +391,16 @@ export default grammar({
             optional(seq(commaSep1($._type), optional(","))),
             ")",
           ),
+        ),
+        prec(
+          1,
           seq(
             "exception",
             field("name", $.upper_identifier),
             $.data_constructor_record,
           ),
         ),
+        seq("exception", field("name", $.upper_identifier)),
       ),
 
     // --- Expressions ---
@@ -478,6 +482,7 @@ export default grammar({
         $.while_expression,
         $.for_expression,
         $.match_expression,
+        $.try_expression,
       ),
 
     _left_accessor_expression: ($) =>
@@ -692,6 +697,14 @@ export default grammar({
       ),
 
     when_guard: ($) => seq("when", $._expression),
+
+    try_expression: ($) =>
+      seq(
+        "try",
+        field("body", $.block_expression),
+        "catch",
+        field("handler", $.match_body),
+      ),
 
     list_expression: ($) =>
       choice(
